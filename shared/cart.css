@@ -1,0 +1,55 @@
+/* Estilos compartilhados do carrinho (bolinha do header e aviso/toast).
+   Este arquivo é carregado ANTES do CSS de cada página, então o CSS da
+   página continua podendo sobrescrever qualquer coisa daqui. */
+
+.cart-trigger {
+  position: relative;
+}
+
+.cart-badge {
+  position: absolute;
+  top: -6px;
+  right: -8px;
+  background-color: var(--color-green, #c6f200);
+  color: #111111;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10px;
+  font-weight: 800;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  border-radius: 999px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.cart-badge.visible {
+  display: flex;
+}
+
+.toast-notification {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background-color: #222222;
+  color: #ffffff;
+  font-family: 'Montserrat', sans-serif;
+  padding: 12px 20px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  border-left: 4px solid var(--color-green, #c6f200);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  opacity: 0;
+  transform: translateY(15px);
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  z-index: 200;
+}
+
+.toast-notification.show {
+  opacity: 1;
+  transform: translateY(0);
+}
