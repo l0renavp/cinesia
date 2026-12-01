@@ -1,0 +1,261 @@
+/* ==========================================
+   CORES
+   ========================================== */
+:root {
+  --verde: #D5EE15;
+  --roxo-claro: #DDB1D1;
+  --roxo-escuro: #B563A4;
+  --erro: #FF8FA3;
+  --texto-escuro: #1d1d1d;
+
+  --fonte-principal: 'Montserrat', sans-serif;
+}
+
+/* ==========================================
+   RESET 
+   ========================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ==========================================
+   TEXTO SÓ PARA LEITORES  
+   ========================================== */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+/* ==========================================
+   FUNDO
+   ========================================== */
+body {
+  font-family: var(--fonte-principal);
+  color: #fff;
+}
+
+.pagina {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background-image: url('../login/images/fundo-corrida_png.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* ==========================================
+   CAIXA DE CADASTRO
+   ========================================== */
+.login {
+  width: 100%;
+  max-width: 480px;
+  padding: 34px 42px 28px;
+  border: 2px solid var(--verde);
+  background-color: rgba(20, 50, 70, 0.22);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: entrada 0.7s ease both;
+}
+
+/* ==========================================
+   ANIMAÇÃO
+   ========================================== */
+@keyframes entrada {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.login__logo {
+  width: 78px;
+  margin-bottom: 24px;
+}
+
+/* ==========================================
+   FORMULÁRIO 
+   ========================================== */
+.formulario {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.campo {
+  margin-bottom: 12px;
+}
+
+.campo__caixa {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 46px;
+  padding: 0 14px;
+  border: 1px solid var(--verde);
+  background-color: rgba(10, 35, 50, 0.28);
+  transition: background-color 0.25s, box-shadow 0.25s;
+}
+
+/* ==========================================
+   INPUT EM FOCO
+   ========================================== */
+.campo__caixa:focus-within {
+  background-color: rgba(10, 35, 50, 0.45);
+  box-shadow: 0 0 0 2px rgba(213, 238, 21, 0.45);
+}
+
+.campo__icone {
+  width: 20px;
+  height: 22px;
+  flex-shrink: 0;
+  color: var(--verde);
+}
+
+.campo__input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--verde);
+  font-family: var(--fonte-principal);
+  font-size: 1rem;
+  letter-spacing: 0.5px;
+}
+
+.campo__input::placeholder {
+  color: var(--verde);
+  opacity: 0.85;
+}
+
+.campo__input::-ms-reveal,
+.campo__input::-ms-clear {
+  display: none;
+}
+
+/* ==========================================
+   AUTOCOMPLEMENTAR DO NAVEGADOR  
+   ========================================== */
+.campo__input:-webkit-autofill,
+.campo__input:-webkit-autofill:hover,
+.campo__input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--verde);
+  caret-color: var(--verde);
+  -webkit-box-shadow: 0 0 0 1000px #2a4a5c inset;
+  box-shadow: 0 0 0 1000px #2a4a5c inset;
+  transition: background-color 9999s ease-in-out 0s;
+}
+
+/* ==========================================
+   BOTÃO NO OLHO 
+   ========================================== */
+.campo__olho {
+  background: none;
+  border: none;
+  color: var(--verde);
+  cursor: pointer;
+  display: flex;
+  padding: 4px;
+}
+
+.campo__olho:focus-visible {
+  outline: 2px solid var(--verde);
+}
+
+/* ==========================================
+   MENSAGEM DE ERRO 
+   ========================================== */
+.campo__erro {
+  min-height: 16px;
+  margin-top: 4px;
+  font-size: 0.78rem;
+  color: var(--erro);
+}
+
+.campo--erro .campo__caixa {
+  border-color: var(--erro);
+  animation: balancar 0.35s;
+}
+
+@keyframes balancar {
+  0%, 100% { transform: translateX(0); }
+  25%      { transform: translateX(-6px); }
+  75%      { transform: translateX(6px); }
+}
+
+/* ==========================================
+   BOTÃO DE CADASTRO
+   ========================================== */
+.botao,
+a.botao {
+  margin: 10px 22px 0;
+  height: 46px;
+  border: none;
+  background-color: var(--verde);
+  color: #141414;
+  font-family: var(--fonte-principal);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  box-sizing: border-box;
+  transition: background-color 0.25s;
+}
+
+.botao:hover {
+  background-color: #A9C20A;
+}
+
+.botao:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+
+.botao:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+/* ==========================================
+   LINK INFERIOR ("JÁ POSSUI UMA CONTA?")
+   ========================================== */
+.cadastro-box {
+  margin-top: 26px;
+  font-size: 0.85rem;
+}
+
+.cadastro {
+  display: inline-block;
+  color: var(--verde);
+  text-decoration: none;
+  transition: color 0.25s;
+}
+
+.cadastro strong {
+  color: inherit;
+  font-weight: 700;
+}
+
+.cadastro:hover {
+  color: #fff;
+}
+
+.cadastro:focus-visible {
+  outline: 2px solid var(--verde);
+  outline-offset: 3px;
+}
