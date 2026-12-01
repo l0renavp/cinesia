@@ -1,0 +1,716 @@
+/* ==========================================
+   FONTES E VARIÁVEIS GLOBAIS
+   ========================================== */
+@font-face {
+  font-family: 'Tekoro';
+  src: local('Tekoro Black'),
+       local('TekoroDemo-Black'),
+       url('fonts/TekoroDemo-Black.otf') format('opentype'),
+       url('fonts/Tekoro-Black.otf') format('opentype'),
+       url('fonts/TekoroDemo-BlackItalic.otf') format('opentype');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --color-green: #d4ff00;
+  --color-purple-light: #e6c2e8;
+  --color-purple-dark: #c98fd0;
+  --color-pink-start: #ffa6f6;
+  --color-pink-end: #ee3ecc;
+  --color-text-dark: #222222;
+  --color-text-muted: #666666;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  background-color: #ffffff;
+  color: var(--color-text-dark);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+/* ==========================================
+   HEADER / NAVBAR
+   ========================================== */
+.navbar {
+  height: 75px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 50px;
+  background-color: #ffffff;
+  position: relative;
+  z-index: 20;
+}
+
+.logo img {
+  height: 42px;
+  width: auto;
+  display: block;
+}
+
+.nav-links {
+  display: flex;
+  gap: 40px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #333333;
+  font-size: 15px;
+  font-weight: 500;
+  transition: opacity 0.2s;
+}
+
+
+.nav-links a:hover {
+  opacity: 0.7;
+}
+
+.nav-icons {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.icon-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #333333;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  transition: transform 0.2s;
+}
+
+.icon-btn:hover {
+  transform: scale(1.1);
+}
+
+.cart-badge {
+  position: absolute;
+  top: -6px;
+  right: -8px;
+  background-color: var(--color-green);
+  color: #111111;
+  font-size: 10px;
+  font-weight: 800;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.cart-badge.visible {
+  display: flex;
+}
+
+
+/* ==========================================
+   HERO BANNER
+   ========================================== */
+.hero {
+  position: relative;
+  width: 100%;
+  height: 440px;
+  overflow: hidden;
+  background-color: #1a1a1a;
+}
+
+.hero-slides {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+  display: flex;
+  align-items: center;
+}
+
+.hero-slide.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.36) 0%,
+    rgba(0, 0, 0, 0.12) 55%,
+    rgba(0, 0, 0, 0.30) 100%
+  );
+}
+
+.hero-container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 50px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.hero-title {
+  font-family: 'Tekoro', 'Montserrat', sans-serif;
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: 0.9;
+  letter-spacing: 1px;
+  margin-bottom: 14px;
+}
+
+.hero-title .title-solid {
+  font-size: 92px;
+  color: #ffffff;
+}
+
+.hero-title .title-outline {
+  font-size: 80px;
+  color: transparent;
+  -webkit-text-stroke: 1.8px #ffffff;
+}
+
+.hero-divider {
+  width: 245px;
+  height: 1px;
+  background-color: rgba(255, 255, 255, 0.75);
+  margin-bottom: 12px;
+}
+
+.hero-subtitle {
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.4;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35);
+}
+
+.btn-saiba-mais {
+  display: inline-flex;
+  align-items: center;
+  gap: 28px;
+  padding: 10px 26px;
+  border: 1.5px solid var(--color-green);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.18);
+  backdrop-filter: blur(2px);
+  color: var(--color-green);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.6px;
+  transition: background-color 0.25s, color 0.25s, transform 0.2s;
+  margin-top: 28px;
+}
+
+.btn-saiba-mais:hover {
+  background-color: var(--color-green);
+  color: #111111;
+  transform: translateY(-2px);
+}
+
+.hero-dots {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  display: flex;
+  gap: 14px;
+}
+
+.hero-dots .dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1.5px solid #ffffff;
+  background: transparent;
+  cursor: pointer;
+  transition: background-color 0.25s, transform 0.2s;
+}
+
+.hero-dots .dot.active {
+  background-color: #ffffff;
+}
+
+/* Alinhamento lateral do banner com o cabeçalho */
+.hero-content,
+.banner-content,
+.slide-content,
+.hero-container,
+.banner-container {
+  width: 100% !important;
+  max-width: 100% !important;
+  padding-left: 48px !important;
+  padding-right: 48px !important;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+/* ==========================================
+   SEÇÃO TECNOLOGIA / DIFERENCIAIS
+   ========================================== */
+.features-section {
+  padding: 58px 40px 48px;
+  background-color: #ffffff;
+}
+
+.features-container {
+  max-width: 960px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 48px;
+}
+
+.feature-item {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.feature-icon {
+  width: 76px;
+  height: auto;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.feature-icon-shoe {
+  width: 92px;
+}
+
+.feature-info h2 {
+  font-size: 15px;
+  font-weight: 700;
+  color: #222222;
+  margin-bottom: 5px;
+}
+
+.feature-info p {
+  font-size: 13.5px;
+  color: #555555;
+  line-height: 1.45;
+}
+
+/* ==========================================
+   SEÇÃO MAIS VENDIDOS
+   ========================================== */
+.bestsellers-section {
+  padding: 15px 0 60px;
+  background-color: #ffffff;
+}
+
+.section-header-line {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 36px;
+}
+
+.section-header-line::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 2px;
+  background-color: var(--color-green);
+  z-index: 1;
+}
+
+.section-title {
+  position: relative;
+  z-index: 2;
+  background-color: #ffffff;
+  padding: 0 28px;
+  font-family: 'Tekoro', 'Montserrat', sans-serif;
+  font-weight: 900;
+  font-size: 28px;
+  letter-spacing: 0.8px;
+  color: #222222;
+  text-transform: uppercase;
+}
+
+.carousel-wrapper {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 50px;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.products-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 55px;
+}
+
+.product-card {
+  background-color: #ffffff;
+  border-radius: 24px;
+  padding: 14px 14px 18px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.06);
+  border: 1px solid #f2f2f2;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.1);
+}
+
+.product-img-box {
+  width: 100%;
+  aspect-ratio: 1 / 0.92;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+.bg-lime {
+  background-color: var(--color-green);
+}
+
+.bg-pink {
+  background: linear-gradient(135deg, var(--color-pink-start) 0%, var(--color-pink-end) 100%);
+}
+
+.product-img-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+#shoes{
+  width: 100%;
+  height: 100%;
+  margin-left: 10px;
+}
+
+.product-card:hover .product-img-box img {
+  transform: scale(1.06);
+}
+
+.product-details {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 0 4px;
+}
+
+.product-meta h3 {
+  font-size: 13px;
+  font-weight: 700;
+  color: #222222;
+  margin-bottom: 4px;
+  letter-spacing: 0.3px;
+}
+
+.product-meta .price {
+  font-size: 13px;
+  font-weight: 400;
+  color: #555555;
+}
+
+.add-cart-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #444444;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s, transform 0.2s;
+}
+
+.add-cart-btn:hover {
+  color: #000000;
+  transform: scale(1.15);
+}
+
+.carousel-arrow {
+  position: absolute;
+  top: 44%;
+  transform: translateY(-50%);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  border: 1px solid #f0f0f0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  color: #a4d900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 5;
+  transition: transform 0.2s, background-color 0.2s;
+}
+
+.carousel-arrow:hover {
+  transform: translateY(-50%) scale(1.08);
+  background-color: #fafafa;
+}
+
+.carousel-arrow.prev {
+  left: 30px;
+}
+
+.carousel-arrow.next {
+  right: 30px;
+}
+
+/* ==========================================
+   BANNER PROMOCIONAL: NIKE TURBO
+   ========================================== */
+.promo-section {
+  max-width: 1120px;
+  margin: 20px auto 60px;
+  padding: 0 50px;
+}
+
+.promo-banner {
+  position: relative;
+  width: 100%;
+}
+
+.promo-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.btn-compre-agora {
+  position: absolute;
+  right: 6.5%;
+  bottom: 18.5%;
+  z-index: 5;
+  background-color: var(--color-green);
+  color: #222222;
+  border: none;
+  border-radius: 8px;
+  padding: 13px 28px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s, filter 0.2s;
+}
+
+.btn-compre-agora:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.04);
+}
+
+/* ==========================================
+   FOOTER 
+   ========================================== */
+.footer {
+  background-color: var(--color-purple-light);
+  padding: 40px 60px 0 60px;
+  margin-top: auto;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-bottom: 40px;
+}
+
+.footer-logo img {
+  height: 55px;
+  width: auto;
+}
+
+.footer-links {
+  display: flex;
+  gap: 80px;
+}
+
+.footer-col h3 {
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: #111111;
+}
+
+.footer-col ul {
+  list-style: none;
+}
+
+.footer-col ul li {
+  margin-bottom: 8px;
+}
+
+.footer-col ul li a {
+  text-decoration: none;
+  color: #444444;
+  font-size: 13px;
+  transition: color 0.2s;
+}
+
+.footer-col ul li a:hover {
+  color: #000000;
+}
+
+.footer-right {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.social-icons {
+  display: flex;
+  gap: 15px;
+}
+
+.social-icons a {
+  color: #111111;
+  transition: transform 0.2s;
+}
+
+.social-icons a:hover {
+  transform: translateY(-2px);
+}
+
+.btn-contato {
+  background-color: var(--color-green);
+  color: #111111;
+  font-weight: 700;
+  font-size: 13px;
+  padding: 8px 24px;
+  border-radius: 20px;
+  text-decoration: none;
+  letter-spacing: 0.5px;
+  transition: opacity 0.2s;
+}
+
+.btn-contato:hover {
+  opacity: 0.85;
+}
+
+.footer-bottom {
+  text-align: center;
+  padding: 15px 0;
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+  font-size: 12px;
+  color: #ffffff;
+  background-color: var(--color-purple-dark);
+  margin-left: -60px;
+  margin-right: -60px;
+}
+
+
+/* ==========================================
+   RESPONSIVIDADE
+   ========================================== */
+@media (max-width: 960px) {
+  .navbar {
+    padding: 0 24px;
+  }
+
+  .nav-links {
+    gap: 20px;
+  }
+
+  .hero-title .title-solid {
+    font-size: 62px;
+  }
+
+  .hero-title .title-outline {
+    font-size: 54px;
+  }
+
+  .features-container {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .products-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+
+  .promo-banner {
+    height: 340px;
+  }
+
+  .promo-headline {
+    font-size: 68px;
+  }
+
+  .promo-runner {
+    bottom: -42px;
+  }
+}
+
+@media (max-width: 960px) {
+  /* ...mantenha as outras regras... */
+  .promo-headline {
+    font-size: 72px;
+  }
+}
+
+@media (max-width: 640px) {
+  /* ...mantenha as outras regras... */
+  .promo-section {
+    padding: 0 24px;
+    margin-bottom: 40px;
+  }
+
+  .btn-compre-agora {
+    padding: 7px 14px;
+    font-size: 11px;
+    border-radius: 6px;
+  }
+}

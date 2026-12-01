@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Finalizando Compra</title>
+  <!-- Fontes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700&family=Poppins:ital,wght@1,600;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../shared/cart.css">
+  <link rel="stylesheet" href="finalizacao.css">
+
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="navbar">
+    <div class="logo">
+      <a href="../home-2/home.html">
+      <img src="images/logo-cinesia.png" alt="Logo Cinesia">
+    </a>
+    </div>
+
+    <nav class="nav-links">
+      <a href="../home-2/home.html" class="active">Home</a>
+      <a href="#mais-vendidos">Roupas</a>
+      <a href="#lancamento">Calçados</a>
+      <a href="#mais-vendidos">Acessórios</a>
+
+    </nav>
+    <div class="nav-icons">
+      <button aria-label="Buscar" class="icon-btn" id="btn-search">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+      </button>
+      <a href="../carrinho/carrinho.html" aria-label="Carrinho" class="icon-btn cart-trigger" id="btn-cart">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+        <span class="cart-badge" id="cart-count">0</span>
+      </a>
+      <a href="../perfil/perfil.html" aria-label="Perfil" class="icon-btn" id="btn-profile">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+      </a>
+    </div>
+  </header>
+
+  <!-- CONTEÚDO PRINCIPAL: FINALIZAÇÃO DA COMPRA -->
+  <main class="checkout-page">
+    <div class="checkout-container">
+
+      <!-- Título CARRINHO: com linha sutil à direita -->
+      <div class="page-title-wrapper">
+        <h1 class="page-title">CARRINHO:</h1>
+        <div class="title-line"></div>
+      </div>
+
+      <div class="checkout-layout">
+        <!-- COLUNA ESQUERDA: ENTREGA, ITENS, ENVIO, PAGAMENTO E BOTÃO -->
+        <section class="checkout-main" aria-label="Detalhes do pedido">
+          
+          <!-- Informações de Entrega -->
+          <div class="delivery-section">
+            <div class="delivery-header">
+              <h2 class="section-subtitle"><strong>Informações</strong> <span>de Entrega:</span></h2>
+              <button type="button" class="edit-address-link" id="btn-edit-address" title="Alterar endereço">Editar Endereço</button>
+            </div>
+
+            <div class="address-box" id="address-box" title="Clique para editar o endereço de entrega">
+              <div class="address-left">
+                <p class="recipient-name" id="display-name">Carlos Eduardo Ferreira Santos</p>
+                <p class="recipient-phone" id="display-phone">+55 (15) 981246624</p>
+              </div>
+              <div class="address-right">
+                <p class="address-street" id="display-street">Rua das Flores, 123, Bairro Jardim Primavera</p>
+                <p class="address-city" id="display-city">CEP 01310-100 (São Paulo - SP)</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tabela de Produtos -->
+          <div class="items-table-wrapper">
+            <div class="table-header">
+              <div class="col-produto">PRODUTO:</div>
+              <div class="col-preco">PREÇO:</div>
+              <div class="col-qtd">QUANTIDADE:</div>
+              <div class="col-subtotal">SUBTOTAL:</div>
+            </div>
+
+            <div id="checkout-items-list"></div>
+          </div>
+
+          <!-- Linha Inferior: Opções de Envio / Pagamento (esquerda) + Botão Finalizar Compra (direita) -->
+          <div class="checkout-bottom-bar">
+            <div class="options-stack">
+              <!-- Opções de Envio -->
+              <div class="option-pill-box">
+                <span class="option-label"><strong>Opções de</strong> <span>Envio:</span></span>
+                <span class="option-value" id="shipping-display">Entrega Padrão (<strong>Frete Grátis</strong>)</span>
+                <button type="button" class="btn-trocar" id="btn-change-shipping">Trocar</button>
+              </div>
+
+              <!-- Opções de Pagamento -->
+              <div class="option-pill-box option-payment-box">
+                <span class="option-label"><strong>Opções de</strong> <span>Pagamento:</span></span>
+                <div class="payment-selected-badge" id="payment-display">
+                  <!-- Ícone Pix fiel à imagem -->
+                  <span class="pix-icon-box" aria-label="Pix">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="#ffffff">
+                      <path d="M16.2 7.8l-3.5 3.5c-.4.4-1 .4-1.4 0L7.8 7.8c-.6-.6-1.5-.6-2.1 0L3.3 10.2c-.9.9-.9 2.5 0 3.5l2.4 2.4c.6.6 1.5.6 2.1 0l3.5-3.5c.4-.4 1-.4 1.4 0l3.5 3.5c.6.6 1.5.6 2.1 0l2.4-2.4c.9-.9.9-2.5 0-3.5l-2.4-2.4c-.6-.6-1.5-.6-2.1 0z"/>
+                    </svg>
+                  </span>
+                </div>
+                <button type="button" class="btn-trocar" id="btn-change-payment">Trocar</button>
+              </div>
+            </div>
+
+            <!-- Botão Finalizar Compra -->
+            <div class="finish-action-area">
+            <a href="../compra-concluida/compra.html" type="button" class="btn-finish-purchase" id="btn-finish-purchase">
+            Finalizar Compra
+            </a>
+        </div>
+
+        </section>
+
+        <!-- COLUNA DIREITA: BANNER DE LANÇAMENTO -->
+        <aside class="checkout-banner-sidebar" aria-label="Propaganda Lançamento">
+          <img src="images/propaganda.png" alt="Propaganda">
+        </aside>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- MODAL: TROCAR OPÇÃO DE ENVIO -->
+  <div class="modal-overlay" id="shipping-modal">
+    <div class="modal-card">
+      <button type="button" class="modal-close" data-close="shipping-modal">&times;</button>
+      <div class="modal-badge">ENTREGA CINESIA</div>
+      <h2>Opções de Envio</h2>
+      <p class="modal-desc">Escolha a modalidade de entrega para o seu endereço:</p>
+
+      <div class="modal-options-list">
+        <label class="radio-option-card selected">
+          <input type="radio" name="shippingOption" value="0" data-label="Entrega Padrão (<strong>Frete Grátis</strong>)" checked>
+          <div class="radio-info">
+            <strong>Entrega Padrão</strong>
+            <span>Receba em 5 a 7 dias úteis</span>
+          </div>
+          <span class="radio-price free">Frete Grátis</span>
+        </label>
+
+        <label class="radio-option-card">
+          <input type="radio" name="shippingOption" value="19.90" data-label="Entrega Expressa (<strong>R$ 19,90</strong>)">
+          <div class="radio-info">
+            <strong>Entrega Expressa</strong>
+            <span>Receba em até 2 dias úteis</span>
+          </div>
+          <span class="radio-price">R$ 19,90</span>
+        </label>
+
+        <label class="radio-option-card">
+          <input type="radio" name="shippingOption" value="0" data-label="Retirada na Loja (<strong>Grátis</strong>)">
+          <div class="radio-info">
+            <strong>Retirada na Loja Física</strong>
+            <span>Disponível hoje em São Paulo - SP</span>
+          </div>
+          <span class="radio-price free">Grátis</span>
+        </label>
+      </div>
+
+      <button type="button" class="btn-modal-primary" id="save-shipping-btn">Confirmar Envio</button>
+    </div>
+  </div>
+
+  <!-- MODAL: TROCAR OPÇÃO DE PAGAMENTO -->
+  <div class="modal-overlay" id="payment-modal">
+    <div class="modal-card">
+      <button type="button" class="modal-close" data-close="payment-modal">&times;</button>
+      <div class="modal-badge">PAGAMENTO SEGURO</div>
+      <h2>Opções de Pagamento</h2>
+      <p class="modal-desc">Selecione como deseja pagar seu pedido:</p>
+
+      <div class="modal-options-list">
+        <label class="radio-option-card selected">
+          <input type="radio" name="paymentOption" value="pix" checked>
+          <div class="radio-info">
+            <strong>Pix (Aprovação Instantânea)</strong>
+            <span>Liberação imediata do pedido</span>
+          </div>
+          <span class="pix-icon-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#ffffff"><path d="M16.2 7.8l-3.5 3.5c-.4.4-1 .4-1.4 0L7.8 7.8c-.6-.6-1.5-.6-2.1 0L3.3 10.2c-.9.9-.9 2.5 0 3.5l2.4 2.4c.6.6 1.5.6 2.1 0l3.5-3.5c.4-.4 1-.4 1.4 0l3.5 3.5c.6.6 1.5.6 2.1 0l2.4-2.4c.9-.9.9-2.5 0-3.5l-2.4-2.4c-.6-.6-1.5-.6-2.1 0z"/></svg>
+          </span>
+        </label>
+
+        <label class="radio-option-card">
+          <input type="radio" name="paymentOption" value="card">
+          <div class="radio-info">
+            <strong>Cartão de Crédito</strong>
+            <span>Em até 6x sem juros (Visa, Master, Elo)</span>
+          </div>
+          <span class="pay-tag">💳 Crédito</span>
+        </label>
+
+        <label class="radio-option-card">
+          <input type="radio" name="paymentOption" value="boleto">
+          <div class="radio-info">
+            <strong>Boleto Bancário</strong>
+            <span>Compensação em até 2 dias úteis</span>
+          </div>
+          <span class="pay-tag">📄 Boleto</span>
+        </label>
+      </div>
+
+      <button type="button" class="btn-modal-primary" id="save-payment-btn">Confirmar Pagamento</button>
+    </div>
+  </div>
+
+  <!-- MODAL: EDITAR ENDEREÇO -->
+  <div class="modal-overlay" id="address-modal">
+    <div class="modal-card">
+      <button type="button" class="modal-close" data-close="address-modal">&times;</button>
+      <div class="modal-badge">DADOS DE ENTREGA</div>
+      <h2>Editar Enderço:</h2>
+      <form id="address-form" class="address-form">
+        <label>
+          Nome Completo:
+          <input type="text" id="input-name" value="Carlos Eduardo Ferreira Santos" required>
+        </label>
+        <label>
+          Telefone:
+          <input type="text" id="input-phone" value="+55 (15) 981246624" required>
+        </label>
+        <label>
+          Rua, Número e Bairro:
+          <input type="text" id="input-street" value="Rua das Flores, 123, Bairro Jardim Primavera," required>
+        </label>
+        <label>
+          CEP e Cidade - UF:
+          <input type="text" id="input-city" value="CEP 01310-100 (São Paulo - SP)." required>
+        </label>
+        <button type="submit" class="btn-modal-primary">Salvar Endereço</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast-notification" id="toast"></div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-logo">
+        <a href="../home-2/home.html">
+        <img src="images/logo-cinesia.png" alt="Logo Cinesia">
+        </a>
+      </div>
+
+      <div class="footer-links">
+        <div class="footer-col">
+          <h3>A Cinesia</h3>
+          <ul>
+            <li><a href="#">Sobre Nós</a></li>
+            <li><a href="../contato/contato.html">Contato</a></li>
+            <li><a href="#">Suporte</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Categorias</h3>
+          <ul>
+            <li><a href="#">Roupas</a></li>
+            <li><a href="#">Calçados</a></li>
+            <li><a href="#">Acessórios</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-right">
+        <div class="social-icons">
+          <a href="https://x.com/?lang=pt" aria-label="Twitter">
+            <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+          <a href="https://www.facebook.com/?locale=pt_BR" aria-label="Facebook">
+            <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="M9 8H6v4h3v12h5V12h3.642L18 8h-4V6.333C14 5.374 14.5 5 15.5 5H18V0h-3.808C10.592 0 9 1.583 9 4.615V8z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/" aria-label="Instagram">
+            <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+          </a>
+        </div>
+        <a href="https://web.whatsapp.com/" class="btn-contato">CONTATO</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2026, Cinesia - Todos os Direitos Reservados</p>
+    </div>
+  </footer>
+
+  <script src="../shared/cart.js"></script>
+  <script src="finalizacao.js"></script>
+
+</body>
+</html>
