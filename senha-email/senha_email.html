@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Esqueceu a Senha?</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./senha_email.css">
+</head>
+<body>
+
+  <main class="pagina">
+
+    <section class="login" aria-labelledby="titulo-senha-email">
+      <img class="login__logo" src="images/logo-cinesia_png.png" alt="Logo da Cinesia">
+      <h1 id="titulo-senha-email" class="sr-only">Recuperar senha da Cinesia</h1>
+
+      <form id="form-senha-email" class="formulario" novalidate>
+
+        <p class="instrucao" id="instrucao">Digite o e-mail da sua conta e enviaremos um código de verificação para você.</p>
+
+        <div class="campo">
+          <div class="campo__caixa">
+            <svg class="campo__icone" viewBox="0 0 24 26" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="1" y="5" width="22" height="16" rx="3"></rect>
+              <path d="M1.5 7 L12 15 L22.5 7"></path>
+            </svg>
+
+            <input
+              type="email"
+              id="email"
+              name="email"
+              class="campo__input"
+              placeholder="E-MAIL"
+              autocomplete="email"
+              aria-label="E-mail"
+            >
+            
+          </div>
+          <p class="campo__erro" id="erro-email" role="alert"></p>
+        </div>
+
+        <button type="submit" id="btn-enviar" class="botao">ENVIAR CÓDIGO</button>
+      </form>
+
+      <p class="cadastro-box">
+        <a href="../index.html" class="cadastro"><strong>Voltar</strong> para o login</a>
+      </p>
+    </section>
+
+  </main>
+
+  <script src="senha_email.js"></script>
+</body>
+</html>
