@@ -1,0 +1,412 @@
+:root {
+  --color-green: #d4ff00;
+  --color-purple-light: #e6c2e8;
+  --color-purple-dark: #c98fd0;
+  --color-pink-start: #ffa6f6;
+  --color-pink-end: #ee3ecc;
+  --color-text-dark: #222222;
+  --color-text-muted: #666666;
+}
+
+/* ==========================================
+   HEADER
+   ========================================== */
+.navbar {
+  height: 75px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 50px;
+  background-color: #ffffff;
+  position: relative;
+  z-index: 20;
+}
+
+.logo img {
+  height: 42px;
+  width: auto;
+  display: block;
+}
+
+.nav-links {
+  display: flex;
+  gap: 40px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #333333;
+  font-size: 15px;
+  font-weight: 500;
+  transition: opacity 0.2s;
+}
+
+.nav-links a:hover {
+  opacity: 0.7;
+}
+
+.nav-icons {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.icon-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #333333;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s;
+}
+
+.icon-btn:hover {
+  transform: scale(1.1);
+}
+
+*{
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+font-family: 'Montserrat', sans-serif;
+}
+
+body {
+background-color: #f8f9fa;
+width: 100%;
+min-height: 100vh;
+color: #333;
+}
+
+.header {
+width: 100%;
+background-color: #ffffff;
+box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+position: sticky;
+top: 0;
+z-index: 100;
+}
+
+.header-container {
+max-width: 1200px;
+margin: 0 auto;
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 15px 30px;
+}
+
+.logo {
+height: 50px;
+object-fit: contain;
+}
+
+.header-icons {
+display: flex;
+gap: 25px;
+color: #444;
+font-size: 1.4rem;
+}
+
+.header-icons i {
+cursor: pointer;
+transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.header-icons i:hover {
+color: #d4ff00;
+transform: scale(1.1);
+}
+
+/* ==========================================
+   BANNER DE FUNDO E CARD CENTRAL
+   ========================================== */
+.banner-section {
+position: relative;
+width: 100%;
+height: 520px; /* Altura do banner aumentada para melhor proporção */
+margin-bottom: 180px; /* Espaço para o card verde expandido não sobrepor o conteúdo */
+}
+
+.banner-img {
+width: 100%;
+height: 100%;
+object-fit: cover;
+object-position: center 20%; /* Foca a imagem mantendo a proporção visual do atleta */
+}
+
+/* ==========================================
+   CARD DO PERFIL 
+   ========================================== */
+.profile-card {
+position: absolute;
+bottom: -150px; /* Desce mais o card no banner */
+left: 50%;
+transform: translateX(-50%);
+width: 380px; /* Aumentado a largura para dar mais presença */
+background-color: #d4ff00; /* Verde limão / alface original */
+border-radius: 20px;
+padding: 35px 25px; /* Aumentado o espaçamento interno */
+text-align: center;
+box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+display: flex;
+flex-direction: column;
+align-items: center;
+z-index: 10;
+}
+
+.avatar-container {
+width: 110px; /* Aumentado o avatar */
+height: 110px;
+background-color: #e0e0e0;
+border-radius: 50%;
+display: flex;
+align-items: center;
+justify-content: center;
+margin-bottom: 16px;
+}
+
+/* Ajuste do ícone de avatar no card verde */
+.avatar-icon {
+  width: 65px;
+  height: 65px;
+  color: #ffffff;
+}
+
+/* Ajuste dos ícones SVG nos cards de opções */
+.card-icon {
+  width: 54px;
+  height: 54px;
+  margin-right: 24px;
+  flex-shrink: 0; /* Impede que o ícone amasse quando o texto quebrar linha */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #141414;
+}
+
+.card-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.divider {
+width: 60px;
+border: 1px solid #141414;
+margin: 16px 0;
+}
+
+.btn-edit {
+background-color: #141414;
+color: #d4ff00;
+border: none;
+border-radius: 25px;
+padding: 10px 28px;
+font-weight: bold;
+font-size: 1rem;
+cursor: pointer;
+margin-bottom: 14px;
+display: flex;
+align-items: center;
+gap: 8px;
+transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.btn-edit:hover {
+background-color: #000000;
+transform: scale(1.03);
+}
+
+.link-logout {
+color: #141414;
+font-size: 0.8rem;
+font-weight: bold;
+text-decoration: none;
+letter-spacing: 0.8px;
+}
+
+.link-logout:hover {
+text-decoration: underline;
+}
+
+.user-name {
+  color: #141414 !important;
+  font-size: 1.8rem;
+  font-weight: bold;
+}
+
+/* ==========================================
+   GRID DE CARDS
+   ========================================== */
+.main-content {
+max-width: 1050px;
+margin: 0 auto;
+padding: 0 20px 60px 20px;
+}
+
+.options-grid {
+display: grid;
+grid-template-columns: repeat(2, 1fr);
+gap: 22px;
+}
+
+.option-card {
+display: flex;
+align-items: center;
+padding: 24px 28px;
+border-radius: 16px;
+color: #141414;
+box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+cursor: pointer;
+transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.option-card:hover {
+transform: translateY(-4px);
+box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12);
+}
+
+.card-full {
+grid-column: span 2;
+}
+
+/* ==========================================
+   CORES DAS CAIXAS
+   ========================================== */
+.bg-lime {
+background-color: #d4ff00;
+}
+
+.bg-pink {
+background-color: #e6c2e8;
+}
+
+.card-icon {
+font-size: 2.4rem;
+margin-right: 24px;
+width: 50px;
+display: flex;
+justify-content: center;
+align-items: center;
+}
+
+.card-content h3 {
+font-size: 1.15rem;
+font-weight: bold;
+margin-bottom: 4px;
+}
+
+.card-content p {
+font-size: 0.88rem;
+opacity: 0.95;
+}
+
+a.option-card {
+  text-decoration: none;
+  color: inherit;
+  color: #141414;
+}
+
+/* ==========================================
+   FOOTER 
+   ========================================== */
+.footer {
+  background-color: var(--color-purple-light);
+  padding: 40px 60px 0 60px;
+  margin-top: auto;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-bottom: 40px;
+}
+
+.footer-logo img {
+  height: 55px;
+  width: auto;
+}
+
+.footer-links {
+  display: flex;
+  gap: 80px;
+}
+
+.footer-col h3 {
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: #111111;
+}
+
+.footer-col ul {
+  list-style: none;
+}
+
+.footer-col ul li {
+  margin-bottom: 8px;
+}
+
+.footer-col ul li a {
+  text-decoration: none;
+  color: #444444;
+  font-size: 13px;
+  transition: color 0.2s;
+}
+
+.footer-col ul li a:hover {
+  color: #000000;
+}
+
+.footer-right {
+  display: flex;
+  flex-direction: column;
+  align-items:center;
+  gap: 10px;
+}
+
+.social-icons {
+  display: flex;
+  gap: 15px;
+}
+
+.social-icons a {
+  color: #111111;
+  transition: transform 0.2s;
+}
+
+.social-icons a:hover {
+  transform: translateY(-2px);
+}
+
+.btn-contato {
+  background-color: var(--color-green);
+  color: #111111;
+  font-weight: 700;
+  font-size: 13px;
+  padding: 8px 24px;
+  border-radius: 20px;
+  text-decoration: none;
+  letter-spacing: 0.5px;
+  transition: opacity 0.2s;
+}
+
+.btn-contato:hover {
+  opacity: 0.85;
+}
+
+.footer-bottom {
+  text-align: center;
+  padding: 15px 0;
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+  font-size: 12px;
+  color: #ffffff;
+  background-color: var(--color-purple-dark);
+  margin-left: -60px;
+  margin-right: -60px;
+}
