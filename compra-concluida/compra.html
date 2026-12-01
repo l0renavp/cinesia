@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Compra Finalizada!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../shared/cart.css">
+  <link rel="stylesheet" href="compra.css">
+
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="navbar">
+    <div class="logo">
+      <a href="../home-2/home.html">
+      <img src="images/logo-cinesia.png" alt="Logo Cinesia">
+      </a>
+    </div>
+
+    <nav class="nav-links">
+      <a href="../home-2/home.html" class="active">Home</a>
+      <a href="#mais-vendidos">Roupas</a>
+      <a href="#lancamento">Calçados</a>
+      <a href="#mais-vendidos">Acessórios</a>
+
+    </nav>
+    <div class="nav-icons">
+      <button aria-label="Buscar" class="icon-btn" id="btn-search">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+      </button>
+      <a href="../carrinho/carrinho.html" aria-label="Carrinho" class="icon-btn cart-trigger" id="btn-cart">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+        <span class="cart-badge" id="cart-count">0</span>
+      </a>
+      <a href="../perfil/perfil.html" aria-label="Perfil" class="icon-btn" id="btn-profile">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+      </a>
+    </div>
+  </header>
+
+
+  <!-- CONTEÚDO PRINCIPAL: COMPRA CONFIRMADA -->
+  <main class="confirmation-hero">
+    <div class="confirmation-card">
+      <!-- Ícone circular verde com check branco -->
+      <div class="check-circle" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+      </div>
+
+      <h1 class="confirmation-title">COMPRA CONFIRMADA!</h1>
+      <p class="confirmation-subtitle">
+        Obrigada por<br>
+        comprar na Cinesia!
+      </p>
+
+      <div class="confirmation-actions">
+        <a href="../home-2/home.html" class="btn-outline-neon" id="btn-back-home">VOLTAR PARA HOME</a>
+        <button type="button" class="btn-outline-neon" id="btn-track-order">RASTREAR COMPRA</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- MODAL DE RASTREAMENTO DO PEDIDO -->
+  <div class="modal-overlay" id="tracking-modal">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="close-tracking">&times;</button>
+      <div class="modal-badge">PEDIDO #CNS-2026-849</div>
+      <h2>Rastreamento da Compra</h2>
+      <p class="modal-desc">Acompanhe em tempo real o status da sua entrega:</p>
+
+      <div class="tracking-timeline">
+        <div class="tracking-step completed">
+          <span class="step-dot"></span>
+          <div class="step-info">
+            <strong>Pedido Confirmado</strong>
+            <span>Pagamento aprovado • Hoje, 10:53</span>
+          </div>
+        </div>
+        <div class="tracking-step active">
+          <span class="step-dot"></span>
+          <div class="step-info">
+            <strong>Em Separação no Estoque</strong>
+            <span>Preparando seu Produto</span>
+          </div>
+        </div>
+        <div class="tracking-step">
+          <span class="step-dot"></span>
+          <div class="step-info">
+            <strong>Em Transporte</strong>
+            <span>Previsão de envio nas próximas 24h</span>
+          </div>
+        </div>
+        <div class="tracking-step">
+          <span class="step-dot"></span>
+          <div class="step-info">
+            <strong>Entregue</strong>
+            <span>Rua das Flores, 123 - São Paulo, SP</span>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" class="btn-modal-close" id="confirm-tracking-btn">Fechar Rastreamento</button>
+    </div>
+  </div>
+
+  <!-- NOTIFICAÇÃO TOAST -->
+  <div class="toast-notification" id="toast"></div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-logo">
+        <a href="../home-2/home.html">
+        <img src="images/logo-cinesia.png" alt="Logo Cinesia">
+      </a>
+      </div>
+
+      <div class="footer-links">
+        <div class="footer-col">
+          <h3>A Cinesia</h3>
+          <ul>
+            <li><a href="#">Sobre Nós</a></li>
+            <li><a href="../contato/contato.html">Contato</a></li>
+            <li><a href="#">Suporte</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Categorias</h3>
+          <ul>
+            <li><a href="#">Roupas</a></li>
+            <li><a href="#">Calçados</a></li>
+            <li><a href="#">Acessórios</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-right">
+        <div class="social-icons">
+          <a href="https://x.com/?lang=pt" aria-label="Twitter">
+            <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+          <a href="https://www.facebook.com/?locale=pt_BR" aria-label="Facebook">
+            <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="M9 8H6v4h3v12h5V12h3.642L18 8h-4V6.333C14 5.374 14.5 5 15.5 5H18V0h-3.808C10.592 0 9 1.583 9 4.615V8z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/" aria-label="Instagram">
+            <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+          </a>
+        </div>
+        <a href="https://web.whatsapp.com/" class="btn-contato">CONTATO</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2026, Cinesia - Todos os Direitos Reservados</p>
+    </div>
+  </footer>
+
+  <script src="../shared/cart.js"></script>
+  <script src="compra.js"></script>
+
+</body>
+</html>
